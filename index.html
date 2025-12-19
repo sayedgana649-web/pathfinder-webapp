@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PathFinder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      background: white;
+      min-height: 100vh;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    p {
+      line-height: 1.6;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #4a6cf7;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .question {
+      margin-top: 20px;
+    }
+    .option {
+      margin: 10px 0;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- Welcome -->
+  <div id="welcome">
+    <h1>PathFinder</h1>
+    <p>
+      This is not a test.  
+      There are no right or wrong answers.  
+      This is simply a space to pause and listen to yourself.
+    </p>
+    <button onclick="start()">Start</button>
+  </div>
+
+  <!-- Questions -->
+  <div id="questions" class="hidden">
+
+    <div class="question">
+      <p>1. When do you feel most like yourself?</p>
+      <div class="option"><input type="radio" name="q1" value="explorer"> When I try new things</div>
+      <div class="option"><input type="radio" name="q1" value="thinker"> When I think deeply</div>
+      <div class="option"><input type="radio" name="q1" value="builder"> When I create or build</div>
+      <div class="option"><input type="radio" name="q1" value="giver"> When I help others</div>
+    </div>
+
+    <div class="question">
+      <p>2. What confuses you the most right now?</p>
+      <textarea id="q2" placeholder="Write freely..."></textarea>
+    </div>
+
+    <button onclick="showResult()">See My Reflection</button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden">
+    <h2 id="title"></h2>
+    <p id="description"></p>
+    <p><strong>Next small step:</strong></p>
+    <p id="step"></p>
+  </div>
+
+</div>
+
+<script>
+  function start() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("questions").classList.remove("hidden");
+  }
+
+  function showResult() {
+    const choice = document.querySelector('input[name="q1"]:checked');
+    if (!choice) {
+      alert("Please choose one option.");
+      return;
+    }
+
+    let title = "";
+    let description = "";
+    let step = "";
+
+    if (choice.value === "explorer") {
+      title = "The Explorer";
+      description = "You are curious and searching. Feeling lost does not mean you are weak—it means you are open.";
+      step = "Try one new small experience this week, without pressure to decide anything.";
+    }
+
+    if (choice.value === "thinker") {
+      title = "The Thinker";
+      description = "You reflect deeply and question everything. Sometimes clarity takes time.";
+      step = "Write your thoughts for 10 minutes today without judging them.";
+    }
+
+    if (choice.value === "builder") {
+      title = "The Builder";
+      description = "You feel alive when creating something real. Direction often comes through action.";
+      step = "Start a tiny project, even if it feels imperfect.";
+    }
+
+    if (choice.value === "giver") {
+      title = "The Giver";
+      description = "You care deeply about others. Remember that your needs matter too.";
+      step = "Do one thing today just for yourself.";
+    }
+
+    document.getElementById("questions").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("title").innerText = title;
+    document.getElementById("description").innerText = description;
+    document.getElementById("step").innerText = step;
+  }
+</script>
+
+</body>
+</html>
